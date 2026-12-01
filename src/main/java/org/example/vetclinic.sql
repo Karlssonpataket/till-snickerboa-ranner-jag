@@ -5,12 +5,12 @@ use vetclinic;
 create table owner(
                       owner_id smallint primary key auto_increment,
                       name varchar(255),
-                      phonenumber varchar(255)
+                      phonenumber varchar(255) unique
 );
 
 create table pet(
                     pet_id smallint primary key auto_increment,
-                    name varchar (255),
+                    name varchar (255) not null ,
                     species varchar(255),
                     owner smallint,
                     foreign key (owner) references owner(owner_id)
@@ -20,7 +20,7 @@ create table visit(
                       visit_id smallint primary key auto_increment,
                       visit_date date,
                       diagnosis varchar (255),
-                      fee decimal(10,2),
+                      fee decimal(10,2) check (fee >= 0),
                       owner_id smallint,
                       foreign key (owner_id) references owner(owner_id)
 );
