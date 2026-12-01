@@ -49,3 +49,8 @@ insert into visit (visit_date, diagnosis, fee, owner_id)
 select count(*) from owner;
 select count(*) from pet;
 select count(*) from visit;
+
+insert into pet (name, species, owner) value ('Kråkan', 'Kråka', 5);
+
+insert into visit (visit_date, diagnosis, fee, owner_id) values
+        ('2026-01-10','Vaccination', -1.00,1);
