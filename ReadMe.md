@@ -48,7 +48,7 @@ lagt till ändringar i kode.
 ### 5.
 Jag försökte lägga till en pet med owner_id 5 som inte finns.
 [23000][1452] Cannot add or update a child row: a foreign key constraint fails
-(`vetclinic`.`pet`, CONSTRAINT `pet_ibfk_1` FOREIGN KEY (`owner`) REFERENCES `owner` (`owner_id`))
+(`vetclinic`.`Pet`, CONSTRAINT `pet_ibfk_1` FOREIGN KEY (`owner`) REFERENCES `owner` (`owner_id`))
 
 Jag försökte lägga till ettbesök med -1.00 i fee.
 [HY000][3819] Check constraint 'visit_chk_1' is violated.

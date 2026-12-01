@@ -1,0 +1,34 @@
+package org.example;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Vetclinic_JDBC {
+
+    static final String url = "jdbc:mysql://localhost:3307/vetclinic";
+
+    static void main() {
+        String username = System.getenv("MYSQL_USER");
+        String password = System.getenv("MYSQL_PASS");
+
+        try (Connection conn = DriverManager.getConnection(url, username, password)) {
+            String sql = "select pet_id, name, species, owner from pet limit 10";
+
+            try (Statement statement = conn.createStatement();
+                 ResultSet result = statement.executeQuery(sql)) {
+
+                while (result.next()) {
+                    System.out.println(result.getInt(1) + ": "
+                            + result.getString(2) + " "
+                            + result.getString(3) + " "
+                            + result.getInt(4));
+
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+
+}
