@@ -9,10 +9,6 @@ vi skulle behöva ändra informationen. Som det ser ut nu blir det väldigt bök
 är stor att vi missar något ställe så att det finns kvar ett gammalt telefonnummer någonstans i databasen.
 
 ### 2.
-drop database if exists vetclinic;
-create database vetclinic;
-use vetclinic;
-
 create table owner(
 owner_id smallint primary key auto_increment,
 name varchar(255),
@@ -22,15 +18,30 @@ phonenumber varchar(255)
 create table pet(
 pet_id smallint primary key auto_increment,
 name varchar (255),
-species varchar(255)
+species varchar(255),
+owner smallint,
+foreign key (owner) references owner(owner_id)
 );
 
 create table visit(
 visit_id smallint primary key auto_increment,
 visit_date date,
 diagnosis varchar (255),
-fee decimal(10,2)
+fee decimal(10,2),
+owner_id smallint,
+foreign key (owner_id) references owner(owner_id)
 );
 
+
 ### 3.
+select count(*) from owner; = 4
+select count(*) from pet; = 5
+select count(*) from visit; = 7
+
+Den räknar med mig och mitt fiktiva husdjur och ett fiktivt besök.
+
+## Del B
+
+### 4.
+
 
