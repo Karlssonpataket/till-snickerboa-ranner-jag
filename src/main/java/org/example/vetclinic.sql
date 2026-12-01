@@ -1,7 +1,9 @@
+-- A 2.
 drop database if exists vetclinic;
 create database vetclinic;
 use vetclinic;
 
+-- A2 + B4
 create table owner(
                       owner_id smallint primary key auto_increment,
                       name varchar(255),
@@ -24,7 +26,7 @@ create table visit(
                       owner_id smallint,
                       foreign key (owner_id) references owner(owner_id)
 );
-
+-- A 3
 insert into owner (name, phonenumber) values ('Anna Berg', 07071111111);
 insert into owner (name, phonenumber) values ('Erik Holm', 07022222222);
 insert into owner (name, phonenumber) values ('Sara Lind', 07033333333);
@@ -50,7 +52,18 @@ select count(*) from owner;
 select count(*) from pet;
 select count(*) from visit;
 
+-- B 5
+
 insert into pet (name, species, owner) value ('Kråkan', 'Kråka', 5);
 
 insert into visit (visit_date, diagnosis, fee, owner_id) values
         ('2026-01-10','Vaccination', -1.00,1);
+
+-- B 6.
+start transaction;
+insert into owner (name, phonenumber) values('Stefan Håkansson',0705555555);
+update pet set owner = 5 where pet_id = 1;
+select * from pet where pet_id = 1;
+
+commit;
+
