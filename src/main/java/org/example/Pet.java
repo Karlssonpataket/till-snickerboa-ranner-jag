@@ -9,7 +9,7 @@ import jakarta.persistence.*;
         @Id
         @GeneratedValue(strategy = GenerationType.IDENTITY)
         @Column(name = "pet_id")
-        private int petId;
+        private Integer petId;
 
         @Column(name = "name")
         private String name;
@@ -18,7 +18,7 @@ import jakarta.persistence.*;
         private String species;
 
         @Column(name = "owner")
-        private int owner;
+        private Integer owner;
 
 
         public Pet() {
