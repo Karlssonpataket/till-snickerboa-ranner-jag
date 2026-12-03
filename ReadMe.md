@@ -54,6 +54,25 @@ Jag försökte lägga till ettbesök med -1.00 i fee.
 [HY000][3819] Check constraint 'visit_chk_1' is violated.
 
 ### 6.
+start transaction;
+insert into owner (name, phonenumber) values('Stefan Håkansson',0705555555);
+update pet set owner = 5 where pet_id = 1;
+select * from pet where pet_id = 1;
+
+commit;
+
+## Del C
+### 7.
+
+SQL från JDBC: select pet_id, name, species, owner from pet limit 10.
+
+SQL från JPA: select p1_0.pet_id, p1_0.name, p1_0.owner, p1_0.species from pet p1_0 limit ?
+
+Egentligen ser SQL:en nästan likadan ut om man jämför dem. Enda skillnaden är väl att JPA använder en alias p1_0 framför 
+varje kolumnnamn och att limiten som jag satte mest för att öva mig på att få in det i mitt tankesätt inte visas vid utskrift
+utan ersätts med ?. Sen kan jag också notera att ordningen har ändrats lite i JPA, owner står före species. Men listan kommer ut 
+som jag vill ha den i konsolen med ägar_id sist. Om jag förstår det rätt verkar det som att alla icke primärnycklar hamnar
+i bokstavsordning och det verkar ju stämma i det här fallet.
 
 
 

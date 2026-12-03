@@ -13,7 +13,7 @@ import java.util.Map;
 public class Vetclinic_JPA {
 
     static void main() {
-
+        //C 7.
 
         PersistenceConfiguration config = new PersistenceConfiguration("mysql")
                 .managedClass(Pet.class)

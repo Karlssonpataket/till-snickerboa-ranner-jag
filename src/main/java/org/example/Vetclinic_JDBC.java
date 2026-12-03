@@ -9,11 +9,13 @@ public class Vetclinic_JDBC {
     static final String url = "jdbc:mysql://localhost:3307/vetclinic";
 
     static void main() {
+        // C 7.
         String username = System.getenv("MYSQL_USER");
         String password = System.getenv("MYSQL_PASS");
 
         try (Connection conn = DriverManager.getConnection(url, username, password)) {
             String sql = "select pet_id, name, species, owner from pet limit 10";
+            // Jag satte 10 som limit här för att få in det som vana att inte hämta alla rader.
 
             try (Statement statement = conn.createStatement();
                  ResultSet result = statement.executeQuery(sql)) {
