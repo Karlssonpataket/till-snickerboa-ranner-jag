@@ -37,6 +37,7 @@ public class Vetclinic_JDBC {
         findPetsByName(IO.readln("skriv in Husdjurets namn:"));
 
     }
+    // C 8.
     static void findPetsByName(String name) {
             String sql = "SELECT * FROM vetclinic.pet WHERE name LIKE ?";
 
