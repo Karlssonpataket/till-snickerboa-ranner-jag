@@ -33,7 +33,9 @@ public class Vetclinic_JDBC {
         } catch (SQLException e) {
             System.out.println("Error: " + e.getMessage());
         }
+
         findPetsByName(IO.readln("skriv in Husdjurets namn:"));
+
     }
     static void findPetsByName(String name) {
             String sql = "SELECT * FROM vetclinic.pet WHERE name LIKE ?";
